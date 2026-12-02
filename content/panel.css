@@ -1,0 +1,350 @@
+/* BOSS AI 助手浮层样式（运行在 Shadow DOM 内，不受页面样式影响） */
+:host {
+  all: initial;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.bzai-wrap {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  font-size: 13px;
+  color: #1f2329;
+}
+
+/* 折叠小球 */
+.bzai-fab {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00c2c0, #009e9c);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 190, 189, 0.4);
+  user-select: none;
+}
+.bzai-fab:hover {
+  filter: brightness(1.08);
+}
+.bzai-wrap.collapsed .bzai-fab {
+  display: flex;
+}
+.bzai-wrap.collapsed .bzai-panel {
+  display: none;
+}
+
+.bzai-panel {
+  width: 380px;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.bzai-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #00c2c0, #009e9c);
+  color: #fff;
+  flex: none;
+}
+.bzai-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b6fff6;
+  box-shadow: 0 0 6px #b6fff6;
+  flex: none;
+}
+.bzai-head h1 {
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bzai-head button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bzai-head button:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.bzai-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  flex: 1;
+  line-height: 1.6;
+}
+.bzai-body::-webkit-scrollbar {
+  width: 6px;
+}
+.bzai-body::-webkit-scrollbar-thumb {
+  background: #d8dde3;
+  border-radius: 3px;
+}
+
+.bzai-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid #eef0f3;
+  background: #fafbfc;
+  flex: none;
+}
+.bzai-status {
+  flex: 1;
+  font-size: 12px;
+  color: #8a919b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bzai-status.err {
+  color: #e5484d;
+}
+.bzai-status.ok {
+  color: #12a150;
+}
+.bzai-foot .bzai-set {
+  border: 0;
+  background: none;
+  color: #00a6a5;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.bzai-foot .bzai-set:hover {
+  text-decoration: underline;
+}
+
+/* 岗位卡片 */
+.bzai-jobcard {
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fafcfc;
+  margin-bottom: 12px;
+}
+.bzai-jobcard .t {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2329;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.bzai-jobcard .m {
+  font-size: 12px;
+  color: #6b7480;
+  margin-bottom: 6px;
+}
+.bzai-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.bzai-tags span {
+  font-size: 11px;
+  color: #00a6a5;
+  background: #e8fafa;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.bzai-jd {
+  font-size: 12px;
+  color: #5a6472;
+  max-height: 110px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #fff;
+  border: 1px solid #f0f2f5;
+  border-radius: 6px;
+  padding: 8px;
+  line-height: 1.6;
+}
+
+/* 按钮 */
+.bzai-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00c2c0, #009e9c);
+  color: #fff;
+  transition: filter 0.15s;
+}
+.bzai-btn:hover {
+  filter: brightness(1.06);
+}
+.bzai-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+.bzai-btn.ghost {
+  background: #f2f4f6;
+  color: #4e5969;
+}
+.bzai-btn.ghost:hover {
+  background: #e9ecef;
+}
+.bzai-btn.small {
+  width: auto;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.bzai-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* 结果卡片 */
+.bzai-result {
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  background: #fff;
+}
+.bzai-result .idx {
+  font-size: 11px;
+  font-weight: 600;
+  color: #00a6a5;
+  margin-bottom: 4px;
+}
+.bzai-result .txt {
+  font-size: 13px;
+  color: #1f2329;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+}
+.bzai-result .ops {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bzai-result .ops button {
+  border: 1px solid #dfe3e8;
+  background: #fff;
+  color: #4e5969;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.bzai-result .ops button.primary {
+  border-color: #00c2c0;
+  color: #00a6a5;
+  background: #f0fdfd;
+}
+.bzai-result .ops button:hover {
+  border-color: #00c2c0;
+}
+
+.bzai-hint {
+  font-size: 12px;
+  color: #8a919b;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.bzai-history {
+  font-size: 12px;
+  color: #4e5969;
+  background: #fafbfc;
+  border: 1px solid #eef0f3;
+  border-radius: 8px;
+  padding: 8px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* 加载态 */
+.bzai-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #00a6a5;
+  font-size: 12px;
+  padding: 10px 0;
+}
+.bzai-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #d5f4f4;
+  border-top-color: #00c2c0;
+  border-radius: 50%;
+  animation: bzai-spin 0.7s linear infinite;
+  flex: none;
+}
+@keyframes bzai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 顶部轻提示 */
+.bzai-toast {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  background: rgba(31, 35, 41, 0.92);
+  color: #fff;
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 2147483647;
+  pointer-events: none;
+  animation: bzai-fade 0.2s ease;
+}
+@keyframes bzai-fade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}

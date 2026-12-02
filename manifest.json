@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS直聘 AI 助手",
+  "version": "1.0.0",
+  "description": "读取 BOSS 直聘岗位详情，结合简历生成打招呼语；在聊天页根据对方回复给出回复建议。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.zhipin.com/*",
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "BOSS直聘 AI 助手（点击进入设置）"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/*"],
+      "js": [
+        "content/prompts.js",
+        "content/common.js",
+        "content/app.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/panel.css"],
+      "matches": ["https://www.zhipin.com/*"]
+    }
+  ]
+}

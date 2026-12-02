@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>BOSS直聘 AI 助手 · 设置</title>
+<style>
+  :root {
+    --c-primary: #00b8b6;
+    --c-primary-dark: #009e9c;
+    --c-text: #1f2329;
+    --c-sub: #86909c;
+    --c-line: #e5e8ec;
+    --c-bg: #f5f7f9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 24px 16px 60px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+  .brand {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+  }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #00c8c6, #00918f);
+    color: #fff; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand h1 { font-size: 20px; font-weight: 600; }
+  .lead { color: var(--c-sub); font-size: 13px; margin-bottom: 22px; }
+
+  .card {
+    background: #fff; border-radius: 12px; padding: 20px 22px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.02);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 15px; font-weight: 600; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h2 .badge {
+    font-size: 11px; font-weight: 400; color: var(--c-sub);
+    background: #f2f4f6; border-radius: 4px; padding: 1px 6px;
+  }
+  .card .desc { color: var(--c-sub); font-size: 12px; margin-bottom: 14px; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .field .hint { color: var(--c-sub); font-size: 12px; margin-top: 5px; }
+  input[type="text"], input[type="password"], input[type="number"], textarea, select {
+    width: 100%; border: 1px solid var(--c-line); border-radius: 8px;
+    padding: 9px 12px; font-size: 13px; color: var(--c-text);
+    font-family: inherit; background: #fff; outline: none;
+    transition: border-color .15s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--c-primary); }
+  textarea { resize: vertical; line-height: 1.65; }
+  #resume { min-height: 220px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+  .keyrow { position: relative; }
+  .keyrow input { padding-right: 60px; }
+  .keyrow .toggle {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: 0; background: none; color: var(--c-primary); cursor: pointer;
+    font-size: 12px; padding: 4px 6px;
+  }
+
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 9px 18px; font-size: 13px;
+    font-weight: 500; cursor: pointer; font-family: inherit;
+    background: linear-gradient(135deg, #00c8c6, #00918f); color: #fff;
+    transition: filter .15s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.ghost { background: #f2f4f6; color: #4e5969; }
+  .btn.ghost:hover { background: #e9ecef; }
+  .btn.sm { padding: 7px 14px; font-size: 12px; }
+
+  .status { font-size: 12px; margin-left: 4px; }
+  .status.ok { color: #12a150; }
+  .status.err { color: #e5484d; }
+
+  .filelist { font-size: 12px; color: var(--c-sub); margin-top: 6px; }
+  .sticky-foot {
+    position: sticky; bottom: 0; background: linear-gradient(180deg, rgba(245,247,249,0), var(--c-bg) 40%);
+    padding: 16px 0 4px; display: flex; align-items: center; gap: 12px;
+  }
+
+  .tips { background: #f0fbfb; border: 1px solid #d6f2f1; border-radius: 8px;
+    padding: 10px 12px; font-size: 12px; color: #4e5969; line-height: 1.7; }
+  .tips b { color: #007d7b; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <h1>BOSS直聘 AI 助手</h1>
+  </div>
+  <p class="lead">读取岗位详情 → 结合简历生成打招呼语 → 在聊天中根据对方回复给出建议。所有数据只存在你自己的浏览器里。</p>
+
+  <div class="card">
+    <h2>接口配置 <span class="badge">OpenAI 兼容</span></h2>
+    <p class="desc">支持 DeepSeek、硅基流动、Kimi、智谱、本机 Ollama 等任意 OpenAI 格式接口。</p>
+
+    <div class="field">
+      <label>API Base URL</label>
+      <input id="baseUrl" type="text" placeholder="https://api.deepseek.com" />
+      <div class="hint">只填域名或 /v1 均可，程序会自动补全 <code>/chat/completions</code>。Ollama 示例：<code>http://localhost:11434/v1</code></div>
+    </div>
+
+    <div class="field">
+      <label>API Key</label>
+      <div class="keyrow">
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+        <button class="toggle" id="toggleKey" type="button">显示</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>模型名</label>
+        <input id="model" type="text" placeholder="deepseek-chat" />
+      </div>
+      <div class="field">
+        <label>温度（0~2）</label>
+        <input id="temperature" type="number" step="0.1" min="0" max="2" placeholder="0.7" />
+      </div>
+    </div>
+
+    <div class="field" style="max-width:220px;">
+      <label>最大输出 tokens</label>
+      <input id="maxTokens" type="number" step="50" min="100" placeholder="1200" />
+    </div>
+
+    <div class="row">
+      <button class="btn ghost sm" id="testBtn" type="button">测试连接</button>
+      <span class="status" id="testStatus"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>我的简历</h2>
+    <p class="desc">生成的每句话都基于这里的真实信息，不会编造经历。请尽量写清项目、技术栈、成果和数字。</p>
+    <div class="field">
+      <textarea id="resume" placeholder="例如：
+张三｜本科｜计算机科学与技术
+3 年 Java 后端经验，主要做电商订单系统。
+- 负责订单履约服务，日均处理 200 万单，接口 P99 降到 80ms
+- 主导从单体拆分为 6 个微服务，用 Spring Cloud + RocketMQ
+- 熟悉 MySQL 索引优化、Redis 缓存、Docker/K8s 部署
+求职方向：深圳，Java 后端 / 中间件"></textarea>
+      <div class="filelist" id="fileInfo">未上传文件</div>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" id="uploadBtn" type="button">上传简历文件</button>
+      <input type="file" id="fileInput" accept=".txt,.md,.csv,.docx,.pdf" style="display:none" />
+      <span class="status" id="fileStatus"></span>
+    </div>
+    <div class="hint" style="margin-top:8px;">
+      支持 .txt / .md / .docx / .pdf。docx 解析可靠；PDF 因编码差异可能提取不全，提取后请核对，必要时直接粘贴文本。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>求职偏好 <span class="badge">可选</span></h2>
+    <p class="desc">填了这些信息，打招呼语会更贴岗位。</p>
+    <div class="grid3">
+      <div class="field">
+        <label>求职意向</label>
+        <input id="intention" type="text" placeholder="Java 后端开发" />
+      </div>
+      <div class="field">
+        <label>期望薪资</label>
+        <input id="salary" type="text" placeholder="20-30K" />
+      </div>
+      <div class="field">
+        <label>到岗时间</label>
+        <input id="available" type="text" placeholder="随时到岗" />
+      </div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <b>使用方式：</b>打开 BOSS 直聘岗位详情页 → 右侧浮层点「生成打招呼语」→ 复制后粘贴发送。<br />
+    进入「聊天」页面 → 浮层自动读取对话 → 点「生成回复建议」→ 选一条「填入输入框」→ 自己按回车发送。<br />
+    <b>说明：</b>不会自动发送消息，避免触发风控。API Key 只保存在本机浏览器存储中，不上传任何服务器。
+  </div>
+
+  <div class="sticky-foot">
+    <button class="btn" id="saveBtn" type="button">保存配置</button>
+    <span class="status" id="saveStatus"></span>
+  </div>
+</div>
+<script src="options.js"></script>
+</body>
+</html>
